@@ -13,7 +13,8 @@ export function ChatProvider({ children }) {
   const [historyLoading, setHistoryLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState(null);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(() => {
-    return localStorage.getItem('privagraph_sidebar_collapsed') === 'true';
+    const savedState = localStorage.getItem('privagraph_sidebar_collapsed');
+    return window.matchMedia('(max-width: 760px)').matches || savedState === 'true';
   });
 
   const toggleSidebar = () => {

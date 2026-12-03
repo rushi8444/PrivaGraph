@@ -77,6 +77,7 @@ async def get_conversation_history(
         attached_docs.append({
             "doc_id": d,
             "title": meta.get("title") or Path(d).stem.replace("_", " ").title(),
+            "original_filename": meta.get("original_filename"),
             "classification": meta.get("classification", "INTERNAL"),
             "department": meta.get("department", "General"),
         })
@@ -118,6 +119,7 @@ async def get_conversation_attached_documents(
         {
             "doc_id": d,
             "title": getattr(state, "documents", {}).get(d, {}).get("title") or Path(d).stem.replace("_", " ").title(),
+            "original_filename": getattr(state, "documents", {}).get(d, {}).get("original_filename"),
             "classification": getattr(state, "documents", {}).get(d, {}).get("classification", "INTERNAL"),
             "department": getattr(state, "documents", {}).get(d, {}).get("department", "General"),
         }
@@ -142,6 +144,7 @@ async def attach_document_to_conversation(
         {
             "doc_id": d,
             "title": getattr(state, "documents", {}).get(d, {}).get("title") or Path(d).stem.replace("_", " ").title(),
+            "original_filename": getattr(state, "documents", {}).get(d, {}).get("original_filename"),
             "classification": getattr(state, "documents", {}).get(d, {}).get("classification", "INTERNAL"),
             "department": getattr(state, "documents", {}).get(d, {}).get("department", "General"),
         }
@@ -166,6 +169,7 @@ async def detach_document_from_conversation(
         {
             "doc_id": d,
             "title": getattr(state, "documents", {}).get(d, {}).get("title") or Path(d).stem.replace("_", " ").title(),
+            "original_filename": getattr(state, "documents", {}).get(d, {}).get("original_filename"),
             "classification": getattr(state, "documents", {}).get(d, {}).get("classification", "INTERNAL"),
             "department": getattr(state, "documents", {}).get(d, {}).get("department", "General"),
         }

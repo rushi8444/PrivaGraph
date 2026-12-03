@@ -125,6 +125,7 @@ async def process_document_pipeline(
     state.documents[doc_id] = {
         "id": doc_id,
         "title": doc.header.document.title,
+        "original_filename": Path(filename).name,
         "classification": doc.header.document.classification.value,
         "department": doc.header.document.department,
         "author": doc.header.document.author,

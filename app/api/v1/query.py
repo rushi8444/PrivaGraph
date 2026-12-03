@@ -101,7 +101,7 @@ async def submit_query(
     for c in raw_citations:
         doc_id = c.get("doc_id", "")
         doc_meta = getattr(state, "documents", {}).get(doc_id, {})
-        title = doc_meta.get("filename") or c.get("title") or doc_id
+        title = doc_meta.get("original_filename") or c.get("title") or doc_id
         dept = doc_meta.get("department") or c.get("department", "General")
         cls_level = doc_meta.get("classification") or c.get("classification", "INTERNAL")
         snippet_raw = c.get("snippet", "")

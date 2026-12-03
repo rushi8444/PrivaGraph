@@ -134,7 +134,7 @@ export default function ChatPanel() {
             <div className="chat-scope-pill-list">
               {attachedDocuments.map((doc) => (
                 <span key={doc.doc_id} className="chat-scope-pill" title={doc.doc_id}>
-                  <span>{doc.title || doc.doc_id}</span>
+                  <span>{doc.original_filename || doc.title || doc.doc_id}</span>
                   <button
                     type="button"
                     className="chat-scope-pill-remove"
@@ -282,7 +282,7 @@ export default function ChatPanel() {
           placeholder={
             attachedDocuments.length === 0
               ? 'Ask a question (or attach a document above to scope this chat)...'
-              : `Ask a question about ${attachedDocuments.map((d) => d.title || d.doc_id).join(', ')}...`
+              : `Ask a question about ${attachedDocuments.map((d) => d.original_filename || d.title || d.doc_id).join(', ')}...`
           }
           value={input}
           onChange={handleInputChange}
@@ -403,7 +403,7 @@ export default function ChatPanel() {
                           <FileTextIcon size={16} style={{ color: isAttached ? 'var(--status-verified)' : 'var(--text-muted)' }} />
                           <div>
                             <div style={{ fontSize: '0.825rem', fontWeight: 550, color: 'var(--text-primary)' }}>
-                              {doc.title || doc.id}
+                              {doc.original_filename || doc.title || doc.id}
                             </div>
                             <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
                               {doc.department || 'General'} • {doc.classification || 'INTERNAL'}

@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { ShieldIcon, LockIcon, AlertTriangleIcon, UserIcon } from '../components/Common/Icons';
+import { ShieldIcon, LockIcon, AlertTriangleIcon, UserIcon, EyeIcon, EyeOffIcon } from '../components/Common/Icons';
 import GoogleLoginButton from '../components/Auth/GoogleLoginButton';
+import PublicNavbar from '../components/Auth/PublicNavbar';
 
 export default function RegisterPage() {
   const { register } = useAuth();
@@ -12,6 +13,8 @@ export default function RegisterPage() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -45,14 +48,16 @@ export default function RegisterPage() {
   return (
     <div
       style={{
+        position: 'relative',
         minHeight: '100vh',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
         background: 'radial-gradient(ellipse at 50% 20%, rgba(99, 102, 241, 0.12) 0%, rgba(9, 13, 22, 1) 70%)',
-        padding: '24px',
+        padding: '88px 24px 24px',
       }}
     >
+      <PublicNavbar currentPage="register" />
       <div
         className="card animate-in"
         style={{
@@ -131,6 +136,7 @@ export default function RegisterPage() {
         <form onSubmit={handleSubmit}>
           <div style={{ marginBottom: '16px' }}>
             <label
+              htmlFor="register-password"
               style={{
                 display: 'block',
                 fontSize: '0.8rem',
@@ -212,28 +218,42 @@ export default function RegisterPage() {
             >
               Password (min. 6 characters)
             </label>
-            <input
-              type="password"
-              className="form-input"
-              style={{
-                width: '100%',
-                padding: '9px 13px',
-                borderRadius: '8px',
-                border: '1px solid rgba(255, 255, 255, 0.12)',
-                background: 'rgba(10, 15, 26, 0.8)',
-                color: 'var(--text-primary)',
-                fontSize: '0.9rem',
-                outline: 'none',
-              }}
-              placeholder="••••••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
+            <div className="password-field-wrap">
+              <input
+                id="register-password"
+                type={showPassword ? 'text' : 'password'}
+                className="form-input"
+                style={{
+                  width: '100%',
+                  padding: '9px 68px 9px 13px',
+                  borderRadius: '8px',
+                  border: '1px solid rgba(255, 255, 255, 0.12)',
+                  background: 'rgba(10, 15, 26, 0.8)',
+                  color: 'var(--text-primary)',
+                  fontSize: '0.9rem',
+                  outline: 'none',
+                }}
+                placeholder="••••••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+              <button
+                type="button"
+                className="password-toggle"
+                onClick={() => setShowPassword((visible) => !visible)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                aria-pressed={showPassword}
+                title={showPassword ? 'Hide password' : 'Show password'}
+              >
+                {showPassword ? <EyeOffIcon size={18} /> : <EyeIcon size={18} />}
+              </button>
+            </div>
           </div>
 
           <div style={{ marginBottom: '24px' }}>
             <label
+              htmlFor="register-confirm-password"
               style={{
                 display: 'block',
                 fontSize: '0.8rem',
@@ -246,24 +266,37 @@ export default function RegisterPage() {
             >
               Confirm Password
             </label>
-            <input
-              type="password"
-              className="form-input"
-              style={{
-                width: '100%',
-                padding: '9px 13px',
-                borderRadius: '8px',
-                border: '1px solid rgba(255, 255, 255, 0.12)',
-                background: 'rgba(10, 15, 26, 0.8)',
-                color: 'var(--text-primary)',
-                fontSize: '0.9rem',
-                outline: 'none',
-              }}
-              placeholder="••••••••••••"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              required
-            />
+            <div className="password-field-wrap">
+              <input
+                id="register-confirm-password"
+                type={showConfirmPassword ? 'text' : 'password'}
+                className="form-input"
+                style={{
+                  width: '100%',
+                  padding: '9px 68px 9px 13px',
+                  borderRadius: '8px',
+                  border: '1px solid rgba(255, 255, 255, 0.12)',
+                  background: 'rgba(10, 15, 26, 0.8)',
+                  color: 'var(--text-primary)',
+                  fontSize: '0.9rem',
+                  outline: 'none',
+                }}
+                placeholder="••••••••••••"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                required
+              />
+              <button
+                type="button"
+                className="password-toggle"
+                onClick={() => setShowConfirmPassword((visible) => !visible)}
+                aria-label={showConfirmPassword ? 'Hide confirmation password' : 'Show confirmation password'}
+                aria-pressed={showConfirmPassword}
+                title={showConfirmPassword ? 'Hide confirmation password' : 'Show confirmation password'}
+              >
+                {showConfirmPassword ? <EyeOffIcon size={18} /> : <EyeIcon size={18} />}
+              </button>
+            </div>
           </div>
 
           <button

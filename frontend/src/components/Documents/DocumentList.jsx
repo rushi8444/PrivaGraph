@@ -91,7 +91,7 @@ export default function DocumentList({ documents, onDeleted }) {
                 <tr key={doc.id}>
                   <td>
                     <div className="doc-title-cell">
-                      <span className="doc-name">{doc.title || doc.id}</span>
+                      <span className="doc-name" title={doc.original_filename || doc.title || doc.id}>{doc.original_filename || doc.title || doc.id}</span>
                       <span className="doc-id">{doc.id}</span>
                     </div>
                   </td>

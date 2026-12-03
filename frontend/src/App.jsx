@@ -10,6 +10,7 @@ import AuditPage from './pages/AuditPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import ProjectAnatomy from './pages/ProjectAnatomy';
+import LandingPage from './pages/LandingPage';
 
 function AuthenticatedContent() {
   const { isSidebarCollapsed } = useChat();
@@ -38,6 +39,7 @@ export default function App() {
       <AuthProvider>
         <Routes>
           {/* Public Auth Routes */}
+          <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
 
@@ -49,7 +51,6 @@ export default function App() {
               </ProtectedRoute>
             }
           >
-            <Route path="/" element={<Navigate to="/query" replace />} />
             <Route path="/query" element={<QueryPage />} />
             <Route path="/documents" element={<DocumentsPage />} />
             <Route path="/audit" element={<AuditPage />} />
