@@ -1,0 +1,24 @@
+{
+  "PDF-INTERNSHIP_REPORT_VINAYA-4E5969": {
+    "id": "PDF-INTERNSHIP_REPORT_VINAYA-4E5969",
+    "title": "PCU, PUNE",
+    "classification": "INTERNAL",
+    "department": "General",
+    "author": "Un-named",
+    "created": "2026-12-03",
+    "entity_count": 105,
+    "triple_count": 46,
+    "passage_count": 13
+  },
+  "PDF-BLOCKCHAIN_ANSWERS_2_PAG-8F18A7": {
+    "id": "PDF-BLOCKCHAIN_ANSWERS_2_PAG-8F18A7",
+    "title": "Blockchain Technology - Answers",
+    "classification": "INTERNAL",
+    "department": "General",
+    "author": "System Ingest",
+    "created": "2026-12-01",
+    "entity_count": 53,
+    "triple_count": 30,
+    "passage_count": 20
+  }
+}
