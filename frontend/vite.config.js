@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   server: {
+    allowedHosts: ["privagraph-1.onrender.com"],
     port: 3000,
     proxy: {
       '/api': {
