@@ -5,6 +5,8 @@ The repository includes a Render Blueprint at `render.yaml` with two services:
 - `privagraph-frontend`: the Vite/React static site.
 - `privagraph-api`: the FastAPI service, configured to use Neo4j Aura and Neon PostgreSQL.
 
+The API service pins Python to 3.13.5 and spaCy to the compatible 3.8 line so Render's resolver does not try unsupported Python versions.
+
 ## Deploy
 
 1. Push this repository to a Git provider that Render can access.
