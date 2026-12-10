@@ -170,10 +170,9 @@ export default function ChatPanel() {
             <div className="chat-empty-icon-box">
               <ShieldIcon size={24} />
             </div>
-            <div className="chat-empty-title">Confidential Query Gateway</div>
+            <div className="chat-empty-title">Ask your documents</div>
             <p className="chat-empty-description">
-              Ask questions scoped strictly to your attached documents. Knowledge from other
-              conversations or unattached documents remains completely isolated.
+              Attach the documents you want to work with, then ask a question. Answers are grounded in the evidence retrieved for this conversation.
             </p>
 
             {/* Starter Prompt Cards */}
@@ -196,30 +195,6 @@ export default function ChatPanel() {
               })}
             </div>
 
-            {/* Feature Highlights */}
-            <div className="chat-empty-features">
-              <div className="chat-empty-feature-card">
-                <h4>
-                  <LockIcon size={14} style={{ color: 'var(--status-verified)' }} />
-                  Chat-Scoped Isolation
-                </h4>
-                <p>Each chat session only queries facts and entities from its explicitly attached documents.</p>
-              </div>
-              <div className="chat-empty-feature-card">
-                <h4>
-                  <NetworkIcon size={14} style={{ color: 'var(--status-verified)' }} />
-                  Multi-Hop BFS Traversal
-                </h4>
-                <p>Traverses relations inside allowed documents without cross-document contamination.</p>
-              </div>
-              <div className="chat-empty-feature-card">
-                <h4>
-                  <TerminalIcon size={14} style={{ color: 'var(--status-verified)' }} />
-                  Zero Plaintext PII
-                </h4>
-                <p>Real names, SSNs, and salaries remain encrypted in your local vault at all times.</p>
-              </div>
-            </div>
           </div>
         ) : (
           messages.map((msg) => <MessageBubble key={msg.id} message={msg} />)

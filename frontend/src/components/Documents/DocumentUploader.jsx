@@ -113,13 +113,13 @@ export default function DocumentUploader({ onUploaded }) {
                 {progressState ? getStageLabel(progressState.stage) : 'Processing document...'}
               </span>
             ) : (
-              'Upload enterprise documents to knowledge graph'
+              'Add documents to your workspace'
             )}
           </div>
           <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '3px' }}>
             {uploading && progressState
               ? `${progressState.filename} — ${progressState.progress_pct}%`
-              : 'Drag and drop files here, or click to browse your local filesystem'}
+              : 'Drop files here or choose them from your device'}
           </p>
         </div>
 
@@ -148,11 +148,11 @@ export default function DocumentUploader({ onUploaded }) {
         )}
 
         <div className="upload-formats-strip">
-          <span className="upload-format-tag">PDF (Native PyMuPDF)</span>
-          <span className="upload-format-tag">Excel (.xlsx workbooks)</span>
-          <span className="upload-format-tag">CSV (.csv tables)</span>
-          <span className="upload-format-tag">Markdown (.md with OKF YAML)</span>
-          <span className="upload-format-tag">Text (.txt)</span>
+          <span className="upload-format-tag">PDF</span>
+          <span className="upload-format-tag">XLSX</span>
+          <span className="upload-format-tag">CSV</span>
+          <span className="upload-format-tag">Markdown</span>
+          <span className="upload-format-tag">TXT</span>
         </div>
 
         <input

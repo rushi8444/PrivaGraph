@@ -22,15 +22,15 @@ function Machine({ step }) {
       <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#8ca090" strokeOpacity=".09"/></pattern>
     </defs>
     <ellipse cx="453" cy="475" rx="340" ry="30" fill="#000" opacity=".34" />
-    <path d="M85 340 450 139 815 340 450 543Z" fill="#131a16" stroke="#536158" strokeWidth="2"/>
-    <path d="m85 340 365 203v-39L85 302Z" fill="#1a211d" stroke="#3e4a42"/>
-    <path d="m450 543 365-203v-39L450 504Z" fill="#101612" stroke="#3e4a42"/>
-    <path d="M106 338 450 149l344 189-344 191Z" fill="url(#grid)" opacity=".85"/>
+    <path className="machine-base-top" d="M85 340 450 139 815 340 450 543Z" fill="#131a16" stroke="#536158" strokeWidth="2"/>
+    <path className="machine-base-front" d="m85 340 365 203v-39L85 302Z" fill="#1a211d" stroke="#3e4a42"/>
+    <path className="machine-base-side" d="m450 543 365-203v-39L450 504Z" fill="#101612" stroke="#3e4a42"/>
+    <path className="machine-base-grid" d="M106 338 450 149l344 189-344 191Z" fill="url(#grid)" opacity=".85"/>
     {/* raised perimeter frame and fasteners */}
     <path d="m111 337 339-185 339 185M138 353l312-170 312 170M122 363l328 181 328-181" fill="none" stroke="#59675d" strokeWidth="3"/>
     {[[112,337],[450,152],[790,337],[450,523],[142,354],[758,354],[450,185],[450,490]].map(([x,y],i)=><Bolt key={i} x={x} y={y}/>)}
     {/* input dock: stacked source sheets, clamp, feed rollers */}
-    <g className={step === 0 ? 'part-active' : ''}>
+    <g className={`machine-input ${step === 0 ? 'part-active' : ''}`}>
       <path d="m125 295 75-42 76 42-76 43Z" fill="#333e36" stroke="#69766b"/>
       {[0,1,2].map(i=><path key={i} d={`m${143+i*3} ${286-i*5} 55-31 58 31-55 31Z`} fill="url(#paper)" stroke="#77796b"/>)}
       <path d="m153 274 45-25m-39 32 40-23m-30 30 35-20" stroke="#77796b" strokeWidth="2"/>
@@ -38,7 +38,7 @@ function Machine({ step }) {
       <circle cx="275" cy="301" r="13" fill="#171d19" stroke="#67756a" strokeWidth="4"/><circle cx="275" cy="301" r="4" fill="#a2ad9e"/>
     </g>
     {/* parser comb and protected row lanes */}
-    <g className={step === 0 ? 'part-active' : ''}>
+    <g className={`machine-parser ${step === 0 ? 'part-active' : ''}`}>
       <path d="m252 315 69-39 75 42-69 39Z" fill="#29342d" stroke="#78847a" strokeWidth="2"/>
       {[0,1,2,3,4].map(i=><g key={i}><path d={`M${275+i*13} ${308-i*7}l26 14`} stroke="#b5bdaf" strokeWidth="3"/><circle cx={280+i*13} cy={310-i*7} r="2.5" fill="#a1b5a4"/></g>)}
       <path d="m276 338 52 29 59-33" fill="none" stroke="#56645a" strokeWidth="3"/>
@@ -65,7 +65,7 @@ function Machine({ step }) {
       <path d="M661 321v47m-7-40 7-7 7 7m-14 33 7 7 7-7" stroke="#91a597" strokeWidth="2" fill="none"/>
     </g>
     {/* graph assembly: hubs and edges on a raised board */}
-    <g className={step === 3 ? 'part-active' : ''}>
+    <g className={`machine-graph ${step === 3 ? 'part-active' : ''}`}>
       <path d="m326 401 88-50 95 53-88 51Z" fill="#202a23" stroke="#68776c" strokeWidth="2"/>
       <path d="m346 402 76-43m-47 55 78-44m-40 58 70-40m-105-8 98 54m-51-72 96 53m-143-30 95 54" stroke="#7e9582" strokeOpacity=".5" strokeWidth="2"/>
       {[[371,395],[420,367],[461,403],[390,432],[445,435],[480,385]].map(([x,y],i)=><g key={i}><circle cx={x} cy={y} r={i===2?9:6} fill={i===2?'#9aba9e':'#566e5b'} stroke="#b3c0b3" strokeWidth="1.5"/><circle cx={x} cy={y} r="2" fill="#d3dfd3"/></g>)}
@@ -74,7 +74,7 @@ function Machine({ step }) {
     {/* trust boundary fence, substantial and mechanically gated */}
     <path d="m668 248 57 32v112l-57-32Z" fill="#101713" fillOpacity=".82" stroke="#9aab9d" strokeDasharray="5 5"/>
     <path d="m674 260 45 26m-45-14 45 26m-45-14 45 26m-45-14 45 26m-45-14 45 26" stroke="#748879" strokeOpacity=".55"/>
-    <g className={step === 4 ? 'part-active' : ''}>
+    <g className={`machine-output ${step === 4 ? 'part-active' : ''}`}>
       {/* tokens travel outward; plaintext glyphs never appear outside */}
       <Pipe d="M282 297C322 274 345 274 370 289" className="pipe-source"/>
       <Pipe d="M442 297C456 281 466 275 485 274" className="pipe-local"/>

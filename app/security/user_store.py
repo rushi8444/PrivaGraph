@@ -40,15 +40,22 @@ class UserStore:
             or getattr(self._pool, "_loop", None) is not current_loop
             or (getattr(self._pool, "_loop", None) and self._pool._loop.is_closed())
         ):
-            self._pool = await asyncpg.create_pool(
-                host=settings.POSTGRES_HOST,
-                port=settings.POSTGRES_PORT,
-                database=settings.POSTGRES_DB,
-                user=settings.POSTGRES_USER,
-                password=settings.POSTGRES_PASSWORD,
-                min_size=1,
-                max_size=10,
-            )
+            if settings.DATABASE_URL:
+                self._pool = await asyncpg.create_pool(
+                    dsn=settings.DATABASE_URL,
+                    min_size=1,
+                    max_size=10,
+                )
+            else:
+                self._pool = await asyncpg.create_pool(
+                    host=settings.POSTGRES_HOST,
+                    port=settings.POSTGRES_PORT,
+                    database=settings.POSTGRES_DB,
+                    user=settings.POSTGRES_USER,
+                    password=settings.POSTGRES_PASSWORD,
+                    min_size=1,
+                    max_size=10,
+                )
         return self._pool
 
     async def init_db(self) -> None:

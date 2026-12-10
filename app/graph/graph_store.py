@@ -47,9 +47,10 @@ RETURN nd.id AS id, coalesce(nd.doc_ids,[]) AS doc_ids
 class Neo4jGraphStore:
     """Neo4j-backed graph store with the same public API as KnowledgeGraphBuilder."""
 
-    def __init__(self, uri: str, user: str, password: str):
+    def __init__(self, uri: str, user: str, password: str, database: str = "neo4j"):
         from neo4j import GraphDatabase
         self.driver = GraphDatabase.driver(uri, auth=(user, password))
+        self.database = database
         self._ensure_index()
         # Build an in-memory NetworkX mirror so context_builder can use .graph directly
         self.graph = nx.MultiDiGraph()
@@ -58,7 +59,7 @@ class Neo4jGraphStore:
     # ── helpers ──────────────────────────────────────────────────────────────
 
     def _run(self, q: str, **p):
-        with self.driver.session() as s:
+        with self.driver.session(database=self.database) as s:
             return list(s.run(q, p))
 
     def _ensure_index(self):

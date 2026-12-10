@@ -137,6 +137,9 @@ async def attach_document_to_conversation(
     conv = await chat_store.get_conversation(conversation_id, user.user_id)
     if not conv:
         raise HTTPException(status_code=404, detail="Conversation not found")
+    doc = get_state().documents.get(payload.doc_id)
+    if not doc or doc.get("owner_id", "usr_default") != user.user_id:
+        raise HTTPException(status_code=404, detail="Document not found")
     await chat_store.attach_document(conversation_id, payload.doc_id)
     doc_ids = await chat_store.get_conversation_documents(conversation_id)
     state = get_state()

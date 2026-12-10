@@ -25,6 +25,14 @@ export default function DocumentsPage() {
 
   return (
     <div className="docs-page-container animate-in">
+      <header className="page-heading">
+        <div>
+          <span className="page-eyebrow">KNOWLEDGE BASE</span>
+          <h1>Your documents</h1>
+          <p>Ingest, organize, and inspect the documents available to your private workspace.</p>
+        </div>
+        <span className="page-heading-count">{documents.length} {documents.length === 1 ? 'document' : 'documents'}</span>
+      </header>
       {/* Summary KPI Strip */}
       <div className="docs-summary-strip">
         <div className="docs-summary-card">

@@ -42,6 +42,10 @@ async def submit_query(
     # Manage conversation session & persist user message
     phase_start = time.perf_counter()
     conv_id = request.conversation_id
+    if conv_id:
+        owned_conversation = await chat_store.get_conversation(conv_id, user.user_id)
+        if not owned_conversation:
+            raise HTTPException(status_code=404, detail="Conversation not found or access denied")
     if not conv_id and user and user.user_id:
         words = request.query.strip().split()
         title = " ".join(words[:6])
@@ -83,9 +87,17 @@ async def submit_query(
 
     # Resolve document scoping for this conversation
     phase_start = time.perf_counter()
-    allowed_doc_ids = request.doc_ids
-    if allowed_doc_ids is None and conv_id:
-        allowed_doc_ids = await chat_store.get_conversation_documents(conv_id)
+    owned_doc_ids = {
+        doc_id for doc_id, metadata in state.documents.items()
+        if metadata.get("owner_id", "usr_default") == user.user_id
+    }
+    if conv_id:
+        attached_doc_ids = set(await chat_store.get_conversation_documents(conv_id))
+        allowed_doc_ids = attached_doc_ids & owned_doc_ids
+    elif request.doc_ids is not None:
+        allowed_doc_ids = set(request.doc_ids) & owned_doc_ids
+    else:
+        allowed_doc_ids = owned_doc_ids
 
     # Step 1: Build context and retrieve citations from graph edges
     context, raw_citations = state.context_builder.build_context_with_citations(

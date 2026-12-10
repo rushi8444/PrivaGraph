@@ -3,9 +3,9 @@ import { LockIcon, ShieldIcon, SidebarToggleIcon } from '../Common/Icons';
 import { useChat } from '../../context/ChatContext';
 
 const pageTitles = {
-  '/query': 'Privacy-Preserving Query Engine',
-  '/documents': 'Document Management & Ingestion',
-  '/audit': 'Cryptographic Security Ledger',
+  '/query': 'Ask your documents',
+  '/documents': 'Document library',
+  '/how-it-works': 'How PrivaGraph works',
 };
 
 export default function TopBar() {

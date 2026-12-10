@@ -170,9 +170,9 @@ export default function MessageBubble({ message }) {
           {uniqueDocCitations.length > 0 && (
             <div
               style={{
-                marginTop: '12px',
-                paddingTop: '8px',
-                borderTop: '1px solid var(--border-color, rgba(255,255,255,0.06))',
+                marginTop: '14px',
+                padding: '12px 16px 4px',
+                borderTop: '1px solid var(--border-default)',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',

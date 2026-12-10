@@ -72,6 +72,8 @@ Instead of sending raw confidential text containing Personally Identifiable Info
 
 ## 🚀 Quick Setup & Run
 
+For a hosted Render demo, see the [deployment guide](DEPLOYMENT.md). The guide covers the Render Blueprint, Neon/Aura credentials, and free-tier storage limits.
+
 ### Prerequisites
 - **Python 3.11+** installed
 - **Node.js 18+** and `npm` installed
@@ -130,7 +132,7 @@ cd frontend
 # Install dependencies
 npm install
 
-# Start Vite development server
+# Start Vite development serverhello
 npm run dev
 ```
 

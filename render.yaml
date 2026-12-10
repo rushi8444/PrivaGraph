@@ -1,0 +1,53 @@
+services:
+  - type: web
+    name: privagraph-api
+    runtime: python
+    plan: free
+    buildCommand: pip install '.[neo4j]' && python -m spacy download en_core_web_sm
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: GRAPH_BACKEND
+        value: neo4j
+      - key: NEO4J_DATABASE
+        value: neo4j
+      - key: NEO4J_URI
+        sync: false
+      - key: NEO4J_USER
+        sync: false
+      - key: NEO4J_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: VAULT_MASTER_KEY
+        sync: false
+      - key: TOKENIZER_SECRET_KEY
+        generateValue: true
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: FRONTEND_URL
+        value: https://privagraph-frontend.onrender.com
+      - key: CORS_ORIGINS
+        value: https://privagraph-frontend.onrender.com,http://localhost:3000,http://localhost:5173
+      - key: GOOGLE_REDIRECT_URI
+        value: https://privagraph-api.onrender.com/api/v1/auth/google/callback
+
+  - type: web
+    name: privagraph-frontend
+    runtime: static
+    plan: free
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        fromService:
+          type: web
+          name: privagraph-api
+          envVarKey: RENDER_EXTERNAL_URL
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

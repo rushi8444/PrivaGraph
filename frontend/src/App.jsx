@@ -6,7 +6,6 @@ import Sidebar from './components/Layout/Sidebar';
 import TopBar from './components/Layout/TopBar';
 import DocumentsPage from './pages/DocumentsPage';
 import QueryPage from './pages/QueryPage';
-import AuditPage from './pages/AuditPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import ProjectAnatomy from './pages/ProjectAnatomy';
@@ -53,7 +52,6 @@ export default function App() {
           >
             <Route path="/query" element={<QueryPage />} />
             <Route path="/documents" element={<DocumentsPage />} />
-            <Route path="/audit" element={<AuditPage />} />
             <Route path="/how-it-works" element={<ProjectAnatomy />} />
             <Route path="/graph" element={<Navigate to="/query" replace />} />
             <Route path="*" element={<Navigate to="/query" replace />} />

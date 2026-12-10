@@ -60,7 +60,7 @@ export default function LoginPage() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'radial-gradient(ellipse at 50% 20%, rgba(99, 102, 241, 0.12) 0%, rgba(9, 13, 22, 1) 70%)',
+        background: 'radial-gradient(ellipse at 50% 0%, rgba(23, 107, 75, 0.08) 0%, #f3f5f1 68%)',
         padding: '88px 24px 24px',
       }}
     >
@@ -70,12 +70,12 @@ export default function LoginPage() {
         style={{
           width: '100%',
           maxWidth: '420px',
-          background: 'rgba(17, 24, 39, 0.85)',
+          background: 'rgba(255, 255, 255, 0.94)',
           backdropFilter: 'blur(16px)',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
-          borderRadius: '16px',
+          border: '1px solid rgba(29, 49, 37, 0.1)',
+          borderRadius: '18px',
           padding: '36px 32px',
-          boxShadow: '0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 30px -5px rgba(99, 102, 241, 0.15)',
+          boxShadow: '0 24px 64px -24px rgba(29, 49, 37, 0.22)',
         }}
       >
         {/* Brand Header */}
@@ -90,8 +90,8 @@ export default function LoginPage() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.25) 0%, rgba(139, 92, 246, 0.25) 100%)',
-              border: '1px solid rgba(99, 102, 241, 0.4)',
+              background: 'linear-gradient(135deg, rgba(23, 107, 75, 0.13), rgba(99, 145, 111, 0.1))',
+              border: '1px solid rgba(23, 107, 75, 0.2)',
             }}
           >
             <ShieldIcon size={26} />
@@ -132,11 +132,11 @@ export default function LoginPage() {
 
         {/* Divider */}
         <div style={{ display: 'flex', alignItems: 'center', margin: '20px 0', gap: '12px' }}>
-          <div style={{ flex: 1, height: '1px', background: 'rgba(255, 255, 255, 0.1)' }} />
+          <div style={{ flex: 1, height: '1px', background: 'var(--border-default)' }} />
           <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
             or continue with email
           </span>
-          <div style={{ flex: 1, height: '1px', background: 'rgba(255, 255, 255, 0.1)' }} />
+          <div style={{ flex: 1, height: '1px', background: 'var(--border-default)' }} />
         </div>
 
         {/* Form */}
@@ -163,8 +163,8 @@ export default function LoginPage() {
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: '8px',
-                border: '1px solid rgba(255, 255, 255, 0.12)',
-                background: 'rgba(10, 15, 26, 0.8)',
+                border: '1px solid var(--border-default)',
+                background: 'var(--bg-input)',
                 color: 'var(--text-primary)',
                 fontSize: '0.9rem',
                 outline: 'none',
@@ -200,8 +200,8 @@ export default function LoginPage() {
                   width: '100%',
                   padding: '10px 68px 10px 14px',
                   borderRadius: '8px',
-                  border: '1px solid rgba(255, 255, 255, 0.12)',
-                  background: 'rgba(10, 15, 26, 0.8)',
+                  border: '1px solid var(--border-default)',
+                  background: 'var(--bg-input)',
                   color: 'var(--text-primary)',
                   fontSize: '0.9rem',
                   outline: 'none',
@@ -237,7 +237,7 @@ export default function LoginPage() {
               alignItems: 'center',
               justifyContent: 'center',
               gap: '8px',
-              boxShadow: '0 4px 14px rgba(99, 102, 241, 0.4)',
+              boxShadow: '0 7px 18px rgba(23, 107, 75, 0.18)',
             }}
             disabled={loading}
           >
@@ -260,7 +260,7 @@ export default function LoginPage() {
           Don't have an account?{' '}
           <Link
             to="/register"
-            style={{ color: 'var(--brand-primary, #6366f1)', fontWeight: 600, textDecoration: 'none' }}
+            style={{ color: 'var(--accent-sage)', fontWeight: 600, textDecoration: 'none' }}
           >
             Create an Account
           </Link>

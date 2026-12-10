@@ -8,4 +8,136 @@
 .anatomy-heading h1{font-size:clamp(32px,3.5vw,47px)}.anatomy-heading h1 em{font-size:.82em}.anatomy-intro{max-width:570px}@keyframes nudgeRight{50%{transform:translateX(3px)}}
 @media(max-width:900px){.privacy-example{grid-template-columns:1fr 1fr;gap:9px}.example-intro{grid-column:1/-1}.example-arrow{grid-column:1/-1;flex-direction:row;justify-content:center}.example-outcome{grid-column:1/-1;justify-content:center}.anatomy-heading h1{font-size:clamp(30px,4vw,40px)}}
 @media(max-width:450px){.privacy-example{margin:0 0 13px;padding:12px;grid-template-columns:1fr}.example-intro{grid-column:auto}.example-arrow{grid-column:auto;flex-direction:row}.example-outcome{grid-column:auto;display:flex;flex-direction:column;align-items:flex-start}.example-card{padding:10px}.example-card p{font-size:9px}.example-card strong{font-size:8px}.anatomy-heading h1{font-size:30px}.anatomy-heading h1 em{font-size:.85em}}
+
+/* Align the explainer page with the light PrivaGraph workspace. */
+.anatomy-page {
+  --ink: #243129;
+  --muted: #718077;
+  --line: #e1e8e1;
+  --sage: #34734c;
+  color: var(--ink);
+}
+.anatomy-kicker { color: #497455; }
+.status-dot, .zone-label span { background: #43835e; box-shadow: 0 0 8px rgba(67,131,94,.2); }
+.anatomy-heading h1 em { color: #34734c; }
+.anatomy-intro { color: #69766e; }
+.anatomy-stamp { background: #fff; border-color: #e1e8e1; box-shadow: 0 3px 12px rgba(28,44,31,.035); }
+.anatomy-stamp strong { color: #314137; }
+.anatomy-stamp small { color: #758178; }
+.privacy-example { border-color: #e1e8e1; background: #fff; box-shadow: 0 3px 12px rgba(28,44,31,.035); }
+.example-kicker, .example-card-head { color: #738078; }
+.example-intro small { color: #78847c; }
+.raw-example { border-color: #e8d4cf; background: #fbf5f3; }
+.token-example { border-color: #d5e6d8; background: #f2f8f2; }
+.raw-example .example-icon { background: #f1dfda; color: #a44d3e; }
+.token-example .example-icon { background: #e1f0e3; color: #34734c; }
+.raw-example .example-card-head b { color: #a44d3e; }
+.token-example .example-card-head b { color: #34734c; }
+.example-card p { color: #334239; }
+.example-card strong { color: #657269; }
+.example-arrow { color: #43835e; }
+.example-arrow span { color: #78847c; }
+.example-outcome { color: #6f7c73; }
+.example-outcome strong { color: #34734c; }
+.anatomy-card { border-color: #dce5dc; background: #fff; box-shadow: 0 12px 34px rgba(28,44,31,.07); }
+.anatomy-card-top, .anatomy-card-bottom { border-color: #e5ebe5; color: #758178; }
+.anatomy-card-top b { color: #34443a; }
+.machine-wrap { background-color: #f4f6f2; background-image: radial-gradient(ellipse at center, rgba(142,161,145,.1), transparent 65%); }
+.zone-label { background: rgba(255,255,255,.92); border-color: #dce5dc; color: #536258; box-shadow: 0 2px 8px rgba(28,44,31,.04); }
+.zone-cloud { color: #758178; }
+.anatomy-details { gap: 14px; }
+.stage-list { border-color: #e1e8e1; background: #fff; box-shadow: 0 3px 12px rgba(28,44,31,.035); }
+.stage-button { color: #29372e; border-bottom-color: #edf0ec; }
+.stage-button:hover, .stage-button.selected { background: #f4f8f4; }
+.stage-button.selected { box-shadow: inset 3px 0 #43835e; }
+.stage-icon { color: #34734c; background: #f1f7f1; border-color: #dce9dd; }
+.stage-copy small { color: #7c887f; }
+.stage-index { color: #89948c; }
+.stage-explainer { border-color: #e1e8e1; background: #fff; box-shadow: 0 3px 12px rgba(28,44,31,.035); }
+.explainer-overline { color: #738078; }
+.explainer-overline span { color: #34734c; }
+.stage-explainer h2 { color: #243129; }
+.stage-explainer p { color: #69766e; }
+.flow-readout { border-color: #e6ece6; }
+.flow-readout span { color: #78847c; }
+.flow-readout strong { color: #39754c; }
+.anatomy-foot { border-color: #e1e8e1; }
+.anatomy-foot>span { color: #738078; }
+.anatomy-foot p { color: #68756c; }
+.anatomy-foot .mono-foot { color: #78847c; }
+
+/* Keep the architecture figure compact and let its details breathe. */
+.anatomy-page { padding: 10px 12px 40px; }
+.anatomy-heading { padding: 22px 8px 28px; }
+.anatomy-card { border-radius: 14px; }
+.anatomy-card-top, .anatomy-card-bottom { padding-inline: 20px; }
+.machine-wrap {
+  min-height: 330px;
+  padding: 28px 5% 12px;
+  background-color: #f2f5f0;
+  background-image: radial-gradient(ellipse at center, rgba(199,215,199,.24), transparent 66%);
+}
+.privacy-machine {
+  width: min(100%, 760px);
+  max-height: 370px;
+  filter: drop-shadow(0 10px 16px rgba(28,44,31,.12));
+}
+.privacy-machine > ellipse:first-of-type { fill: #87968a; opacity: .2; }
+.privacy-machine defs #grid path { stroke: #85a488; stroke-opacity: .18; }
+.machine-base-top { fill: #e7eee6 !important; stroke: #9caf9e !important; }
+.machine-base-front { fill: #dce7dc !important; stroke: #a9bba9 !important; }
+.machine-base-side { fill: #d4e0d4 !important; stroke: #a1b4a2 !important; }
+.machine-base-grid { fill: url(#grid) !important; opacity: .7 !important; }
+.machine-pipe { fill: none !important; stroke: #65876d; }
+.pipe-source { stroke: #ad9870; }
+.pipe-local { stroke: #4f895f; }
+.pipe-token { stroke: #6d9b75; }
+.pipe-dim { stroke: #a5b5a5; }
+.machine-bolt { fill: #f5f8f3; stroke: #829986; }
+.machine-engrave { fill: #607963; }
+.machine-input > path:first-of-type { fill: #cfded0 !important; stroke: #859b88 !important; }
+.machine-input > path:last-of-type { stroke: #879b89; }
+.machine-input > circle:first-of-type { fill: #e5eee5; stroke: #829885; }
+.machine-parser > path:first-of-type { fill: #dce8dc !important; stroke: #829985 !important; }
+.token-drum > ellipse { fill: #d8e6d9 !important; stroke: #77957c !important; }
+.token-drum > path { fill: #c8dacb !important; stroke: #829985 !important; }
+.token-drum > path:last-of-type { fill: none !important; stroke: #829985 !important; }
+.token-drum > circle { fill: #72a47b; }
+.vault-body > path:nth-of-type(1) { fill: #c9ddcc !important; stroke: #74937a !important; }
+.vault-body > path:nth-of-type(2) { fill: #b8d0bc !important; stroke: #829985 !important; }
+.vault-body > path:nth-of-type(3) { fill: #abc5af !important; stroke: #78917d !important; }
+.vault-body > path:nth-of-type(4) { fill: #eaf1e9 !important; stroke: #829985 !important; }
+.vault-body > path:nth-of-type(n+5) { stroke: #78917d; }
+.vault-body > circle { fill: none; stroke: #568561; }
+.machine-graph > path:first-of-type { fill: #d8e4d8 !important; stroke: #849987 !important; }
+.machine-graph > path:nth-of-type(2) { stroke: #91a893; }
+.machine-graph circle:first-child { fill: #8ab392; stroke: #fff; }
+.machine-output > path:nth-of-type(-n+3) { fill: none !important; }
+.machine-output > path:nth-of-type(4) { fill: #e5eee5 !important; stroke: #8ba08d !important; }
+.machine-output > path:nth-of-type(5) { stroke: #8ba08d; }
+.machine-output > path:nth-of-type(6) { fill: #d5e2d6 !important; stroke: #829985 !important; }
+.machine-output > path:nth-of-type(7) { stroke: #829985; }
+.machine-output > circle { fill: #6c9d74; }
+.privacy-machine > path[fill="none"] { stroke: #7e9782; }
+.signal-pulse { filter: none; }
+.zone-label { top: 20px; }
+.anatomy-details { margin-top: 16px; gap: 16px; }
+.stage-button { min-height: 58px; }
+.stage-explainer { padding: 24px 26px; }
+.anatomy-foot { margin-top: 24px; }
+
+@media(max-width:760px) {
+  .anatomy-page { padding: 4px 0 28px; }
+  .anatomy-heading { padding: 14px 4px 20px; }
+  .machine-wrap { min-height: 245px; padding: 32px 0 6px; }
+  .privacy-machine { width: 112%; max-height: 280px; }
+  .zone-label { top: 10px; }
+  .anatomy-card-top, .anatomy-card-bottom { padding-inline: 10px; }
+  .anatomy-details { gap: 12px; }
+  .stage-explainer { padding: 19px; }
+}
+@media(max-width:450px) {
+  .machine-wrap { min-height: 200px; }
+  .privacy-machine { width: 128%; max-height: 230px; }
+}
 @media(prefers-reduced-motion:reduce){.example-arrow b{animation:none}}

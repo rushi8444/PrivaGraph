@@ -110,7 +110,7 @@ def main() -> None:
         auth=(setting("NEO4J_USER", "neo4j"), setting("NEO4J_PASSWORD", "")),
     ) as driver:
         driver.verify_connectivity()
-        with driver.session() as session:
+        with driver.session(database=setting("NEO4J_DATABASE", "neo4j")) as session:
             session.run(
                 "CREATE INDEX entity_id IF NOT EXISTS FOR (n:Entity) ON (n.id)"
             ).consume()

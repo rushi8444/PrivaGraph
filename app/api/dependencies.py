@@ -46,7 +46,8 @@ class AppState:
         self.triple_extractor = TripleExtractor()
         if settings.GRAPH_BACKEND == "neo4j":
             self.graph_builder = Neo4jGraphStore(
-                settings.NEO4J_URI, settings.NEO4J_USER, settings.NEO4J_PASSWORD)
+                settings.NEO4J_URI, settings.NEO4J_USER, settings.NEO4J_PASSWORD,
+                settings.NEO4J_DATABASE)
         else:
             self.graph_builder = FileGraphStore(settings.DATA_DIR / "graph.json")
 

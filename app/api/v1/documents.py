@@ -8,7 +8,9 @@ from pathlib import Path
 from fastapi import APIRouter, UploadFile, File, Form, HTTPException, BackgroundTasks
 from fastapi.responses import JSONResponse
 
-from app.api.dependencies import get_state, get_default_user
+from app.api.dependencies import get_state, get_current_user_or_default
+from app.models.auth import UserContext
+from fastapi import Depends
 from app.detection.hint_merge import merge_hints
 from app.ingestion.schema_registry import validate_entity_categories
 from app.security.audit_log import DOCUMENT_INGESTED, DOCUMENT_DELETED, ENTITY_DETECTED, TOKEN_CREATED
@@ -24,6 +26,7 @@ async def process_document_pipeline(
     department: str | None = None,
     author: str | None = None,
     job_id: str | None = None,
+    owner_id: str = "usr_default",
 ) -> dict:
     """Execute the end-to-end ingestion pipeline with progressive job updates."""
     state = get_state()
@@ -124,6 +127,7 @@ async def process_document_pipeline(
     # Store document metadata
     state.documents[doc_id] = {
         "id": doc_id,
+        "owner_id": owner_id,
         "title": doc.header.document.title,
         "original_filename": Path(filename).name,
         "classification": doc.header.document.classification.value,
@@ -171,6 +175,7 @@ async def _run_pipeline_worker(
     author: str | None,
     job_id: str,
     conversation_id: str | None = None,
+    owner_id: str = "usr_default",
 ) -> None:
     """Background worker task wrapping document pipeline execution."""
     state = get_state()
@@ -183,6 +188,7 @@ async def _run_pipeline_worker(
             department=department,
             author=author,
             job_id=job_id,
+            owner_id=owner_id,
         )
         if conversation_id and result.get("doc_id"):
             try:
@@ -210,6 +216,7 @@ async def ingest_document(
     author: str | None = Form(None),
     conversation_id: str | None = Form(None),
     background: bool = Form(False),
+    user: UserContext = Depends(get_current_user_or_default),
 ):
     """Ingest a Markdown, PDF, CSV, or XLSX document synchronously or asynchronously.
 
@@ -258,6 +265,7 @@ async def ingest_document(
             author=opt_author,
             job_id=job_id,
             conversation_id=opt_conv,
+            owner_id=user.user_id,
         )
         return JSONResponse(
             status_code=202,
@@ -279,6 +287,7 @@ async def ingest_document(
             classification=opt_class,
             department=opt_dept,
             author=opt_author,
+            owner_id=user.user_id,
         )
         if opt_conv and result.get("doc_id"):
             try:
@@ -311,28 +320,28 @@ async def get_job_status(job_id: str):
 
 
 @router.get("")
-async def list_documents():
+async def list_documents(user: UserContext = Depends(get_current_user_or_default)):
     """List all ingested documents (metadata only)."""
     state = get_state()
-    return {"documents": list(state.documents.values())}
+    return {"documents": [d for d in state.documents.values() if d.get("owner_id", "usr_default") == user.user_id]}
 
 
 @router.get("/{doc_id}")
-async def get_document(doc_id: str):
+async def get_document(doc_id: str, user: UserContext = Depends(get_current_user_or_default)):
     """Get metadata for a specific document."""
     state = get_state()
     doc = state.documents.get(doc_id)
-    if not doc:
+    if not doc or doc.get("owner_id", "usr_default") != user.user_id:
         raise HTTPException(status_code=404, detail=f"Document {doc_id} not found")
     return doc
 
 
 @router.delete("/{doc_id}")
-async def delete_document(doc_id: str):
+async def delete_document(doc_id: str, user: UserContext = Depends(get_current_user_or_default)):
     """Delete a document from the system, pruning its triples, nodes, and vault tokens."""
     state = get_state()
     doc = state.documents.get(doc_id)
-    if not doc:
+    if not doc or doc.get("owner_id", "usr_default") != user.user_id:
         raise HTTPException(status_code=404, detail=f"Document '{doc_id}' not found")
 
     del state.documents[doc_id]
